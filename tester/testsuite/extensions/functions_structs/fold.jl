@@ -1,44 +1,42 @@
-typedef struct Node *list;
-
-struct Node {
+struct List {
   int elem;
-  list next;
+  List next;
 };
 
-int head (list xs) {
-  return xs -> elem;
+int head (List xs) {
+  return xs.elem;
 }
 
-list cons (int x, list xs) {
-  list n;
-  n = new Node;
-  n->elem = x;
-  n->next = xs;
+List cons (int x, List xs) {
+  List n;
+  n = new List;
+  n.elem = x;
+  n.next = xs;
   return n;
 }
 
-list fromTo (int m, int n) {
+List fromTo (int m, int n) {
   if (m>n)
-    return (list)null;
+    return null;
   else 
-    return cons (m, fromTo(m+1,n));
+    return cons(m, fromTo(m+1,n));
 }
 
-int foldLeft(int mempty, fn(int, int) -> int f, list xs) {
-  int go(int acc, list xs) {
-    if (xs == (list)null) {
+int foldLeft(int mempty, fn<int(int, int)> f, List xs) {
+  int go(int acc, List xs) {
+    if (xs == null) {
       return acc;
     } else {
-      return go(f(acc, xs->elem), xs->next);
+      return go(f(acc, xs.elem), xs.next);
     }
   }
   return go(mempty, xs);
 }
 
 int main() {
-  list xs = fromTo(1,6);
+  List xs = fromTo(1,6);
 
-  fn(list) -> int prod = \(list xs) -> int: foldLeft(1, \(int x, int y) -> int: x * y, xs);
+  fn<int(List)> prod = \int(List xs) -> foldLeft(1, \int(int x, int y) -> x * y, xs);
 
   int v = prod(xs);
   printInt(v);

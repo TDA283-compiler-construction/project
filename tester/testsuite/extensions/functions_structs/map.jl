@@ -1,47 +1,45 @@
-typedef struct Node *list;
-
-struct Node {
+struct List {
   int elem;
-  list next;
+  List next;
 };
 
-int head (list xs) {
-  return xs -> elem;
+int head (List xs) {
+  return xs.elem;
 }
 
-list cons (int x, list xs) {
-  list n;
-  n = new Node;
-  n->elem = x;
-  n->next = xs;
+List cons (int x, List xs) {
+  List n;
+  n = new List;
+  n.elem = x;
+  n.next = xs;
   return n;
 }
 
-list fromTo (int m, int n) {
+List fromTo (int m, int n) {
   if (m>n)
-    return (list)null;
+    return null;
   else 
-    return cons (m,fromTo (m+1,n));
+    return cons(m,fromTo (m+1,n));
 }
 
-list map(list xs, fn(int) -> int f) {
-  if (xs == (list)null) {
-    return (list)null;
+List map(List xs, fn<int(int)> f) {
+  if (xs == null) {
+    return null;
   } else {
-    return cons(f(xs->elem), map(xs->next, f));
+    return cons(f(xs.elem), map(xs.next, f));
   }
 }
 
-void printList(list xs) {
-  while (xs != (list)null) {
-    printInt(xs->elem);
-    xs = xs->next;
+void printList(List xs) {
+  while (xs != null) {
+    printInt(xs.elem);
+    xs = xs.next;
   }
 }
 
 int main() {
-  list xs = fromTo(1,5);
-  list ys = map(xs, \(int x) -> int: x * 2);
+  List xs = fromTo(1,5);
+  List ys = map(xs, \int(int x) -> x * 2);
   printList(xs);
   printList(ys);
 
