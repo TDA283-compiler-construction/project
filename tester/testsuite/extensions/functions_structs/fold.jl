@@ -1,7 +1,7 @@
 struct List {
   int elem;
   List next;
-};
+}
 
 int head (List xs) {
   return xs.elem;
